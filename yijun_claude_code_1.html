@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 为一君而来</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #E8526A;
+    --rose-light: #FDE8EC;
+    --rose-dark: #C0394F;
+    --gold: #D4A843;
+    --gold-light: #FBF3E2;
+    --cream: #FDF8F2;
+    --ink: #2C1A1A;
+    --ink-soft: #5C3D3D;
+    --sage: #6B8F71;
+    --sage-light: #EDF4EE;
+    --mist: #F5F0EB;
+    --border: rgba(212, 168, 67, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO SCREEN ===== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #FDF0F3 0%, #FDF8F2 40%, #F5F0EB 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-decoration {
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.04;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    color: var(--rose);
+    pointer-events: none;
+    user-select: none;
+  }
+  .deco-tl { top: -2rem; left: -2rem; font-size: 12rem; }
+  .deco-br { bottom: -3rem; right: -1rem; font-size: 14rem; }
+  .deco-m  { top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-15deg); font-size: 20rem; opacity: 0.02; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--rose-light);
+    color: var(--rose-dark);
+    border: 1px solid rgba(232,82,106,0.2);
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--rose);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero-subtitle-en {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+    animation: fadeDown 0.8s 0.1s ease both;
+    opacity: 0;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+    animation: fadeDown 0.9s 0.2s ease both;
+    opacity: 0;
+  }
+
+  .hero-name-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 600;
+    color: var(--rose);
+    letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.9s 0.35s ease both;
+    opacity: 0;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 2rem;
+    animation: fadeDown 0.8s 0.45s ease both;
+    opacity: 0;
+  }
+
+  .hero-tagline {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: var(--ink-soft);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 0.6rem;
+    animation: fadeDown 0.8s 0.55s ease both;
+    opacity: 0;
+  }
+
+  .hero-tagline-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--rose);
+    max-width: 420px;
+    line-height: 2;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s 0.65s ease both;
+    opacity: 0;
+  }
+
+  .hero-icons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s 0.75s ease both;
+    opacity: 0;
+  }
+  .hero-icon-chip {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .hero-icon-chip span { font-size: 1rem; }
+
+  .cta-btn {
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.85rem 2.5rem;
+    font-size: 1rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(232,82,106,0.3);
+    animation: fadeDown 0.8s 0.9s ease both;
+    opacity: 0;
+  }
+  .cta-btn:hover {
+    background: var(--rose-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(232,82,106,0.4);
+  }
+  .cta-btn-sub {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.8;
+    margin-top: 0.15rem;
+    font-weight: 300;
+  }
+
+  /* ===== MAIN APP ===== */
+  #app { display: none; }
+
+  .top-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .top-bar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--rose);
+    font-weight: 700;
+  }
+  .top-bar-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .top-bar-name strong { color: var(--rose); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1.5rem 2rem 0;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .nav-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.6rem 1.1rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    margin-bottom: -1px;
+  }
+  .nav-tab.active {
+    color: var(--rose);
+    border-bottom-color: var(--rose);
+    font-weight: 500;
+  }
+  .nav-tab:hover:not(.active) { color: var(--ink); }
+
+  /* CONTENT */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .sec-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .sec-header .emoji-big {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .sec-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .sec-header .zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    color: var(--rose);
+    margin-bottom: 0.75rem;
+  }
+  .sec-header p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-rose {
+    background: var(--rose-light);
+    border-color: rgba(232,82,106,0.25);
+  }
+  .card-gold {
+    background: var(--gold-light);
+    border-color: rgba(212,168,67,0.25);
+  }
+  .card-sage {
+    background: var(--sage-light);
+    border-color: rgba(107,143,113,0.25);
+  }
+
+  /* WHAT IS CLAUDE CODE */
+  .what-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .what-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    text-align: center;
+  }
+  .what-card .icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .what-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    color: var(--ink);
+  }
+  .what-card .zh-small {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.78rem;
+    color: var(--rose);
+    margin-bottom: 0.6rem;
+  }
+  .what-card p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* VS COMPARISON */
+  .vs-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .vs-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .vs-item.bad { border-left: 3px solid #E24B4A; }
+  .vs-item.good { border-left: 3px solid var(--sage); }
+  .vs-badge {
+    background: var(--rose-light);
+    color: var(--rose-dark);
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .vs-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .vs-label.bad { color: #A32D2D; }
+  .vs-label.good { color: var(--sage); }
+
+  /* USE CASES */
+  .use-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .use-tab {
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--ink-soft);
+  }
+  .use-tab.active {
+    background: var(--rose);
+    color: white;
+    border-color: var(--rose);
+  }
+
+  .use-panel { display: none; }
+  .use-panel.active { display: block; }
+
+  .use-panel-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .use-panel-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .use-panel-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .use-panel-header .zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem;
+    color: var(--rose);
+  }
+  .use-panel-header p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-top: 0.4rem;
+  }
+
+  .example-box {
+    background: #1E1118;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+  }
+  .example-box-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .example-box-prompt {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: rgba(255, 210, 210, 0.9);
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+  }
+  .example-box-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.82rem;
+    color: rgba(255,200,180,0.6);
+    line-height: 1.7;
+  }
+
+  /* STEP CARDS */
+  .steps-list {
+    counter-reset: step;
+  }
+  .step-card {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: start;
+  }
+  .step-num {
+    counter-increment: step;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--rose-light);
+    color: var(--rose-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .step-body h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .step-body .zh-mini {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.75rem;
+    color: var(--rose);
+    margin-bottom: 0.35rem;
+  }
+  .step-body p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* PROJECT SECTION */
+  .project-intro {
+    background: linear-gradient(135deg, var(--rose-light), var(--gold-light));
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .project-intro h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .project-intro .zh {
+    font-family: 'Noto Serif SC', serif;
+    color: var(--rose);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+  .project-intro p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .task-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .task-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .task-card-header:hover { background: var(--mist); }
+  .task-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--rose);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .task-title { flex: 1; }
+  .task-title h4 { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+  .task-title .zh { font-family: 'Noto Serif SC', serif; font-size: 0.75rem; color: var(--rose); }
+  .task-arrow { font-size: 0.7rem; color: var(--ink-soft); transition: transform 0.2s; }
+  .task-arrow.open { transform: rotate(90deg); }
+  .task-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .task-body.open { display: block; }
+  .task-prompt {
+    background: #1E1118;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .task-prompt-label {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 0.5rem;
+  }
+  .task-prompt p {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: 0.88rem; color: rgba(255,210,190,0.9); line-height: 1.7;
+  }
+  .task-note {
+    font-size: 0.82rem; color: var(--ink-soft); line-height: 1.7; margin-top: 0.75rem;
+  }
+
+  .done-btn {
+    background: var(--sage-light);
+    color: var(--sage);
+    border: 1px solid rgba(107,143,113,0.3);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    transition: all 0.2s;
+  }
+  .done-btn.completed {
+    background: var(--sage);
+    color: white;
+    border-color: var(--sage);
+  }
+  .done-btn:hover { opacity: 0.85; }
+
+  .progress-bar-wrap {
+    background: var(--mist);
+    border-radius: 50px;
+    height: 6px;
+    margin: 1.5rem 0 0.4rem;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 50px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 0.8rem; color: var(--ink-soft); text-align: right;
+  }
+
+  /* TIPS SECTION */
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .tip-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+  }
+  .tip-card .tip-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+  .tip-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.15rem; color: var(--ink); }
+  .tip-card .zh { font-family: 'Noto Serif SC', serif; font-size: 0.75rem; color: var(--rose); margin-bottom: 0.5rem; }
+  .tip-card p { font-size: 0.83rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeIn 0.5s ease both; }
+
+  /* RIBBON */
+  .xhs-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #FF2442;
+    color: white;
+    border-radius: 50px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 0.75rem 1.25rem;
+    background: var(--gold-light);
+    border-radius: 0 12px 12px 0;
+    margin: 1.25rem 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .quote-block .zh-q {
+    font-family: 'Noto Serif SC', serif;
+    color: #8B6914;
+    font-size: 0.82rem;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 600px) {
+    .vs-row { grid-template-columns: 1fr; }
+    .vs-badge { display: none; }
+    .nav-tabs { padding: 1rem 1rem 0; }
+    .content { padding: 1.5rem 1rem 4rem; }
+    .top-bar { padding: 0.85rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<div id="hero">
+  <div class="hero-decoration deco-tl">书</div>
+  <div class="hero-decoration deco-br">爱</div>
+  <div class="hero-decoration deco-m">学</div>
+
+  <div class="hero-badge">
+    <span class="dot"></span>
+    专为你打造 · Made just for you
+  </div>
+
+  <p class="hero-subtitle-en">Welcome to your personal guide,</p>
+
+  <h1 class="hero-name">Yijun</h1>
+  <p class="hero-name-zh">郭一君</p>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-tagline">
+    You share the magic of children's books with moms across China.<br>
+    Now let's discover a powerful tool that can make your creative journey even easier.
+  </p>
+  <p class="hero-tagline-zh">
+    你在小红书上分享英文绘本的美妙，帮助千万妈妈<br>
+    ——让 Claude Code 成为你最聪明的助手 ✨
+  </p>
+
+  <div class="hero-icons">
+    <div class="hero-icon-chip"><span>📚</span> 英文绘本</div>
+    <div class="hero-icon-chip"><span>🌸</span> 小红书</div>
+    <div class="hero-icon-chip"><span>👩‍👧</span> 亲子教育</div>
+  </div>
+
+  <button class="cta-btn" onclick="startApp()">
+    开始探索 · Let's begin
+    <span class="cta-btn-sub">Click to start your learning journey</span>
+  </button>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app">
+  <div class="top-bar">
+    <div class="top-bar-logo">✦ Claude Code</div>
+    <div class="top-bar-name">一君的学习指南 · <strong>Yijun's Guide</strong></div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('what')">📖 什么是Claude Code</button>
+    <button class="nav-tab" onclick="showSection('uses')">✨ 如何帮助你</button>
+    <button class="nav-tab" onclick="showSection('start')">🚀 开始使用</button>
+    <button class="nav-tab" onclick="showSection('project')">🎯 你的第一个项目</button>
+    <button class="nav-tab" onclick="showSection('tips')">💡 小贴士</button>
+  </div>
+
+  <div class="content">
+
+    <!-- ========== WHAT IS CLAUDE CODE ========== -->
+    <div id="what" class="section active fade-in">
+      <div class="sec-header">
+        <span class="emoji-big">🤖</span>
+        <h2>What is Claude Code?</h2>
+        <div class="zh">Claude Code 是什么？</div>
+        <p>Think of it as a super-smart assistant that can understand your ideas and turn them into real, working tools — even if you've never written a single line of code before.
+          <br><br>
+          把它想象成一个超级聪明的助手，能把你的创意变成真正能用的工具——即使你从未学过编程。
+        </p>
+      </div>
+
+      <div class="quote-block">
+        "Claude Code is like having a skilled programmer sitting next to you, ready to help 24/7 — one who also understands children's books, parenting, and what Chinese moms care about."
+        <span class="zh-q">「就像有一位懂编程、懂绘本、懂妈妈们需求的专属助理，随时在你身边。」</span>
+      </div>
+
+      <div class="what-grid">
+        <div class="what-card">
+          <span class="icon">💬</span>
+          <h3>You just talk to it</h3>
+          <div class="zh-small">用中文或英文说话就够了</div>
+          <p>You describe what you want in plain Chinese or English. No technical knowledge needed!</p>
+        </div>
+        <div class="what-card">
+          <span class="icon">⚡</span>
+          <h3>It builds for you</h3>
+          <div class="zh-small">它帮你做出来</div>
+          <p>Claude Code creates websites, tools, and content in seconds that would take a developer hours.</p>
+        </div>
+        <div class="what-card">
+          <span class="icon">🔄</span>
+          <h3>You can keep refining</h3>
+          <div class="zh-small">随时修改到满意为止</div>
+          <p>Don't like something? Just say "make it prettier" or "add a red button" — and it fixes it.</p>
+        </div>
+        <div class="what-card">
+          <span class="icon">🆓</span>
+          <h3>No coding required</h3>
+          <div class="zh-small">完全不需要懂代码</div>
+          <p>You are the creative director. Claude Code is your technical team. You dream it, it builds it.</p>
+        </div>
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <div class="card card-rose">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:0.6rem;">🌸 Why it matters for a 小红书 creator like you</h3>
+        <p style="font-size:0.88rem; line-height:1.8; color:var(--ink-soft);">
+          You already have something rare: <strong style="color:var(--rose-dark);">a real passion, an audience who trusts you, and great content.</strong> Claude Code helps you build professional tools around that content — things like reading trackers, beautiful recommendation pages, or interactive quizzes — so your followers get even more value from your account.
+          <br><br>
+          你已经拥有最宝贵的东西：真实的热情、信任你的粉丝、优质的内容。Claude Code 帮你围绕这些内容打造专业工具——比如阅读打卡表、精美的书单页、互动测验——让粉丝获得更多价值。
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== HOW IT HELPS YOU ========== -->
+    <div id="uses" class="section fade-in">
+      <div class="sec-header">
+        <span class="emoji-big">✨</span>
+        <h2>How Claude Code Helps You</h2>
+        <div class="zh">Claude Code 能为你做什么</div>
+        <p>Choose a topic below to see exactly how Claude Code can support your 小红书 content.</p>
+      </div>
+
+      <div class="use-tabs">
+        <button class="use-tab active" onclick="showUse('content')">📝 内容创作</button>
+        <button class="use-tab" onclick="showUse('tools')">🛠️ 实用工具</button>
+        <button class="use-tab" onclick="showUse('fans')">👩‍👧 粉丝互动</button>
+        <button class="use-tab" onclick="showUse('translate')">🌐 中英翻译</button>
+      </div>
+
+      <!-- Content Creation -->
+      <div class="use-panel active card" id="use-content">
+        <div class="use-panel-header">
+          <div class="use-panel-icon">📝</div>
+          <div>
+            <h3>Content Creation · 内容创作</h3>
+            <div class="zh">让你的帖子更有深度、更有吸引力</div>
+            <p>Claude Code can help you write beautiful captions, craft mini book reviews, create reading activity ideas, and generate monthly theme content — all tailored for Chinese moms who care about education.</p>
+          </div>
+        </div>
+        <div class="vs-row">
+          <div class="vs-item bad">
+            <div class="vs-label bad">Before · 以前</div>
+            Spending 2 hours writing a caption for "The Very Hungry Caterpillar"
+            <br><span style="font-family:'Noto Serif SC',serif; font-size:0.8rem; color:#999;">花两小时写《好饿的毛毛虫》的文案</span>
+          </div>
+          <div class="vs-badge">→</div>
+          <div class="vs-item good">
+            <div class="vs-label good">After · 之后</div>
+            Claude Code writes 5 caption variations in 30 seconds, in both Chinese and English
+            <br><span style="font-family:'Noto Serif SC',serif; font-size:0.8rem; color:#5C7A5E;">30秒生成5个中英文版本文案，挑你最喜欢的</span>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">Try saying this to Claude Code · 你可以这样说</div>
+          <p class="example-box-prompt">"Write me a warm, encouraging caption for a 小红书 post about 'The Very Hungry Caterpillar'. My audience is Chinese moms who want to raise bilingual readers. Include 3 hashtag suggestions."</p>
+          <p class="example-box-zh">「帮我写一段温暖鼓励的小红书文案，推荐《好饿的毛毛虫》。我的粉丝是想培养双语宝宝的中国妈妈，请附上3个话题标签。」</p>
+        </div>
+      </div>
+
+      <!-- Practical Tools -->
+      <div class="use-panel card" id="use-tools">
+        <div class="use-panel-header">
+          <div class="use-panel-icon">🛠️</div>
+          <div>
+            <h3>Build Practical Tools · 制作实用工具</h3>
+            <div class="zh">打造专属于你粉丝的互动工具</div>
+            <p>Imagine a beautiful webpage where your followers can browse all your recommended books by age group, search by topic, or even track which books their child has read. Claude Code can build this — no developer needed.</p>
+          </div>
+        </div>
+        <div class="vs-row">
+          <div class="vs-item bad">
+            <div class="vs-label bad">Without it · 没有它</div>
+            Your book list lives in a messy notes app or a static image on 小红书
+            <br><span style="font-family:'Noto Serif SC',serif; font-size:0.8rem; color:#999;">书单只能放在备忘录或图片里，粉丝找书很不方便</span>
+          </div>
+          <div class="vs-badge">→</div>
+          <div class="vs-item good">
+            <div class="vs-label good">With it · 有了它</div>
+            A searchable, beautiful book recommendation page with age filters, your photos, and ratings
+            <br><span style="font-family:'Noto Serif SC',serif; font-size:0.8rem; color:#5C7A5E;">一个可搜索的精美书单网页，按年龄筛选，附上你的评分和图片</span>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">Try saying this · 你可以这样说</div>
+          <p class="example-box-prompt">"Build me a webpage in Chinese that shows my top 10 English picture book recommendations for kids aged 2-6. Each book should have a title, a short description in Chinese, and a recommended age. Make it look beautiful and warm, like a 小红书 aesthetic."</p>
+          <p class="example-box-zh">「帮我做一个网页，展示我推荐给2-6岁孩子的10本英文绘本，每本附上中文简介和适读年龄，风格要温暖精美，小红书风格。」</p>
+        </div>
+      </div>
+
+      <!-- Fan Engagement -->
+      <div class="use-panel card" id="use-fans">
+        <div class="use-panel-header">
+          <div class="use-panel-icon">👩‍👧</div>
+          <div>
+            <h3>Fan Engagement · 粉丝互动</h3>
+            <div class="zh">让粉丝爱上和你互动</div>
+            <p>Claude Code can create interactive quizzes ("Which English picture book suits your child?"), printable reading logs for kids, or monthly reading challenge templates — things your followers will share and save.</p>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">Try saying this · 你可以这样说</div>
+          <p class="example-box-prompt">"Create a fun, interactive quiz in Chinese called 'Which English picture book matches your child's personality?' with 5 questions and 4 possible results, each recommending a different book series."</p>
+          <p class="example-box-zh">「做一个有趣的中文互动测验，题目是"哪本英文绘本最适合你的孩子？"，设置5道题、4种结果，每种结果推荐一套不同的绘本系列。」</p>
+        </div>
+      </div>
+
+      <!-- Translation -->
+      <div class="use-panel card" id="use-translate">
+        <div class="use-panel-header">
+          <div class="use-panel-icon">🌐</div>
+          <div>
+            <h3>Bilingual Content · 中英翻译助手</h3>
+            <div class="zh">轻松创作双语内容，更专业、更权威</div>
+            <p>Claude Code can translate picture book passages into beautiful Chinese, explain English idioms and vocabulary in parent-friendly language, and help you create bilingual reading guides that make you look like a true expert.</p>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">Try saying this · 你可以这样说</div>
+          <p class="example-box-prompt">"Here is a passage from 'Goodnight Moon'. Translate it into beautiful, natural Chinese and then write a short explanation of why the rhythm in this book is great for early literacy development. Write it so Chinese moms who are not English teachers can understand."</p>
+          <p class="example-box-zh">「这是《晚安，月亮》里的一段话，帮我翻译成优美自然的中文，再写一段简短说明，解释这本书的韵律节奏为什么有助于早期阅读能力发展，要让普通中国妈妈也能看懂。」</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== HOW TO START ========== -->
+    <div id="start" class="section fade-in">
+      <div class="sec-header">
+        <span class="emoji-big">🚀</span>
+        <h2>How to Get Started</h2>
+        <div class="zh">如何开始使用</div>
+        <p>Don't worry — you don't need to install anything complicated. Here's the simple path to getting Claude Code working for you.</p>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Open Claude.ai in your browser</h4>
+            <div class="zh-mini">在浏览器中打开 claude.ai</div>
+            <p>Go to <strong>claude.ai</strong> on your phone or computer. It's a website — no download needed. You'll see a chat interface, just like WeChat.
+            <br><span style="font-family:'Noto Serif SC',serif; color:var(--ink-soft);">在手机或电脑上打开 claude.ai，就像用网页版微信一样，不需要下载任何东西。</span></p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Create a free account</h4>
+            <div class="zh-mini">注册一个免费账号</div>
+            <p>Sign up with your email address. The free plan is generous enough to get started with. You can upgrade later if you want more.
+            <br><span style="font-family:'Noto Serif SC',serif; color:var(--ink-soft);">用邮箱注册免费账号，免费版已经够用了，之后有需要再升级。</span></p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Type your request — in Chinese or English</h4>
+            <div class="zh-mini">用中文或英文输入你的需求</div>
+            <p>Simply type what you need, like you're texting a very smart friend. Be specific: mention your audience (Chinese moms), your topic (English picture books), and what you want (a caption, a list, a tool).
+            <br><span style="font-family:'Noto Serif SC',serif; color:var(--ink-soft);">像发微信一样打出你的需求就好。说清楚你的受众（中国妈妈）、主题（英文绘本）、想要什么（文案、书单、工具）。</span></p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>For Claude Code specifically: open the "Projects" or use the command interface</h4>
+            <div class="zh-mini">使用 Claude Code：打开终端或命令行界面</div>
+            <p>Claude Code is a special version of Claude designed for building things. Ask your husband Josh — he uses tech tools and can help you set this up in 10 minutes! Or start with the regular Claude chat first — it's nearly as powerful for your needs.
+            <br><span style="font-family:'Noto Serif SC',serif; color:var(--ink-soft);">Claude Code 是专门用来"制作东西"的版本。可以让Josh帮你设置，只需10分钟！或者先用普通的Claude聊天界面，对你的需求来说功能已经非常强大了。</span></p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Review, refine, and use!</h4>
+            <div class="zh-mini">查看结果，修改，然后使用</div>
+            <p>Look at what Claude creates. If you want changes, just say: "Make it shorter," "Add more emojis," or "Write it in a warmer tone." You're the boss!
+            <br><span style="font-family:'Noto Serif SC',serif; color:var(--ink-soft);">看看Claude生成的内容，想改就说："短一点"、"多加些表情符号"、"语气再温柔一些"。你说了算！</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-gold" style="margin-top:1.5rem;">
+        <h4 style="font-family:'Playfair Display',serif; font-size:1rem; margin-bottom:0.5rem;">💡 The Golden Rule · 黄金法则</h4>
+        <p style="font-size:0.88rem; line-height:1.8; color:var(--ink-soft);">
+          The more context you give, the better the result. Always tell Claude: <em>who your audience is, what platform you're posting to, and what feeling you want to create.</em>
+          <br><br>
+          提供越多背景信息，效果越好。记住告诉Claude：<span style="font-family:'Noto Serif SC',serif;">你的目标受众是谁、发布平台是哪里、你想传递什么感受。</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== FIRST PROJECT ========== -->
+    <div id="project" class="section fade-in">
+      <div class="sec-header">
+        <span class="emoji-big">🎯</span>
+        <h2>Your First Project</h2>
+        <div class="zh">你的第一个项目</div>
+        <p>Let's build something real together. These 4 tasks will take you from zero to having a beautiful, shareable 小红书 resource — step by step.</p>
+      </div>
+
+      <div class="project-intro">
+        <div class="xhs-ribbon">📕 小红书 Project</div>
+        <h3>The "Little Readers" Starter Pack</h3>
+        <div class="zh">「小书虫」启动套装</div>
+        <p>By the end of these 4 tasks, you'll have a ready-to-share bilingual book recommendation page for your followers — built entirely through conversation with Claude Code, no coding required.</p>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">0 of 4 tasks complete · 0/4 个任务完成</div>
+
+      <div style="margin-top:1.5rem;">
+
+        <div class="task-card">
+          <div class="task-card-header" onclick="toggleTask(1)">
+            <div class="task-num">1</div>
+            <div class="task-title">
+              <h4>Create your book list content</h4>
+              <div class="zh">生成你的绘本书单内容</div>
+            </div>
+            <div class="task-arrow" id="arrow-1">▶</div>
+          </div>
+          <div class="task-body" id="body-1">
+            <p style="font-size:0.88rem; color:var(--ink-soft); line-height:1.7; margin-top:1rem;">Start by having Claude help you write descriptions for 5 of your favorite English picture books — in both Chinese and English. This becomes the heart of your page.</p>
+            <div class="task-prompt">
+              <div class="task-prompt-label">Paste this prompt into Claude · 把这段话粘贴到Claude</div>
+              <p>"I run a 小红书 account about English children's books for Chinese moms. Help me write bilingual (Chinese + English) descriptions for these 5 books: [list your 5 favorite picture books]. For each book, write: (1) the English title and author, (2) a 2-sentence English description, (3) a 3-sentence Chinese description perfect for Chinese moms, (4) the recommended age range, and (5) one key reason to buy it. Make the tone warm and trustworthy."</p>
+            </div>
+            <p class="task-note">📌 <em>Tip: Replace the brackets with your actual book titles — like "The Very Hungry Caterpillar," "Goodnight Moon," etc. 把括号里换成你真正推荐的书名！</em></p>
+            <button class="done-btn" id="done-1" onclick="markDone(1)">✓ Mark as done · 标记完成</button>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div class="task-card-header" onclick="toggleTask(2)">
+            <div class="task-num">2</div>
+            <div class="task-title">
+              <h4>Build a beautiful recommendation webpage</h4>
+              <div class="zh">制作一个精美的书单网页</div>
+            </div>
+            <div class="task-arrow" id="arrow-2">▶</div>
+          </div>
+          <div class="task-body" id="body-2">
+            <p style="font-size:0.88rem; color:var(--ink-soft); line-height:1.7; margin-top:1rem;">Now take the content from Task 1 and ask Claude Code to turn it into a beautiful webpage you can share the link to in your 小红书 bio.</p>
+            <div class="task-prompt">
+              <div class="task-prompt-label">Paste this prompt into Claude · 把这段话粘贴到Claude</div>
+              <p>"Using the book descriptions above, build me a beautiful, mobile-friendly webpage. The style should feel warm, soft, and elegant — like a premium 小红书 account. Use soft pink and cream colors. The page should be in Chinese with English subtitles. Include a header that says '一君的英文绘本精选' (Yijun's English Picture Book Picks). Each book card should show the title, age range, and description. Make it look stunning on a phone screen."</p>
+            </div>
+            <p class="task-note">📌 <em>Claude will generate actual HTML code. Ask Josh to help you save it as a webpage file, or use a free hosting service like GitHub Pages. Josh熟悉这些工具，可以帮你把网页发布到网上。</em></p>
+            <button class="done-btn" id="done-2" onclick="markDone(2)">✓ Mark as done · 标记完成</button>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div class="task-card-header" onclick="toggleTask(3)">
+            <div class="task-num">3</div>
+            <div class="task-title">
+              <h4>Write 3 ready-to-post captions</h4>
+              <div class="zh">写3条可以直接发布的帖子文案</div>
+            </div>
+            <div class="task-arrow" id="arrow-3">▶</div>
+          </div>
+          <div class="task-body" id="body-3">
+            <p style="font-size:0.88rem; color:var(--ink-soft); line-height:1.7; margin-top:1rem;">Get a week's worth of caption ideas ready in one go. No more staring at a blank screen wondering what to post!</p>
+            <div class="task-prompt">
+              <div class="task-prompt-label">Paste this prompt into Claude · 把这段话粘贴到Claude</div>
+              <p>"Write 3 different 小红书 post captions in Chinese about English picture books for Chinese parents. Each caption should: be 80-120 Chinese characters, start with a hook sentence that makes moms stop scrolling, include a personal, warm tone as if I (Yijun, a mom and educator) am speaking, end with a question to encourage comments, and suggest 5 relevant hashtags. The 3 captions should each have a different angle: (1) why English picture books matter for Chinese kids, (2) how to read aloud to make it fun, (3) a book that changed how I think about parenting."</p>
+            </div>
+            <button class="done-btn" id="done-3" onclick="markDone(3)">✓ Mark as done · 标记完成</button>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div class="task-card-header" onclick="toggleTask(4)">
+            <div class="task-num">4</div>
+            <div class="task-title">
+              <h4>Create a printable reading log for followers</h4>
+              <div class="zh">为粉丝制作可打印的阅读记录表</div>
+            </div>
+            <div class="task-arrow" id="arrow-4">▶</div>
+          </div>
+          <div class="task-body" id="body-4">
+            <p style="font-size:0.88rem; color:var(--ink-soft); line-height:1.7; margin-top:1rem;">Create a free gift for your followers — a printable reading log they can use with their kids. This kind of "freebie" gets saved and shared, growing your audience naturally.</p>
+            <div class="task-prompt">
+              <div class="task-prompt-label">Paste this prompt into Claude · 把这段话粘贴到Claude</div>
+              <p>"Design a beautiful, printable reading log for Chinese kids aged 3-8 who are learning English through picture books. It should include: spaces for 20 book entries with title, date, and a star rating (1-5 stars), a fun 'reading challenge' section with 10 milestones (like 'read a book about animals' or 'read a book before bed'), space for the child's name and photo, and my branding: '一君推荐 · Yijun's Picks'. Create this as an HTML file that parents can print at home. Make it colorful and child-friendly."</p>
+            </div>
+            <p class="task-note">📌 <em>Share this as a link in your 小红书 bio with "免费领取阅读打卡表" (Free reading log download!) — watch your followers grow! 把链接放在小红书主页，写上"免费领取"，粉丝量会快速增长！</em></p>
+            <button class="done-btn" id="done-4" onclick="markDone(4)">✓ Mark as done · 标记完成</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="completion-msg" style="display:none; margin-top:2rem;">
+        <div class="card card-rose" style="text-align:center; padding:2rem;">
+          <div style="font-size:3rem; margin-bottom:1rem;">🎉</div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:0.5rem;">You did it, Yijun!</h3>
+          <p style="font-family:'Noto Serif SC',serif; color:var(--rose-dark); font-size:1rem; margin-bottom:0.75rem;">一君，你做到了！</p>
+          <p style="font-size:0.9rem; color:var(--ink-soft); line-height:1.8;">You've just created your first Claude Code project. You have a bilingual book page, ready-to-post captions, and a free resource for your followers — all without writing a single line of code. This is just the beginning. ✨</p>
+          <p style="font-family:'Noto Serif SC',serif; font-size:0.85rem; color:var(--ink-soft); margin-top:0.5rem; line-height:1.8;">你用中文和英文打造了书单页、准备好了小红书文案，还有给粉丝的免费礼物——一行代码都没写。这只是开始。✨</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TIPS ========== -->
+    <div id="tips" class="section fade-in">
+      <div class="sec-header">
+        <span class="emoji-big">💡</span>
+        <h2>Tips for Success</h2>
+        <div class="zh">成功使用小贴士</div>
+        <p>Little habits that make Claude Code work much better for you — from one 小红书 creator's perspective.</p>
+      </div>
+
+      <div class="tip-grid">
+        <div class="tip-card">
+          <span class="tip-icon">🎯</span>
+          <h4>Be specific, not vague</h4>
+          <div class="zh">说清楚，别太笼统</div>
+          <p>Instead of "write something about books," say "write a warm 100-character 小红书 caption about The Gruffalo for moms of 4-year-olds."</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">🔁</span>
+          <h4>Iterate until perfect</h4>
+          <div class="zh">反复修改到满意</div>
+          <p>The first result is never final. Say "make it more emotional," "shorter," "more playful" — Claude remembers the conversation and keeps improving.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">📋</span>
+          <h4>Save your best prompts</h4>
+          <div class="zh">保存好用的提示语</div>
+          <p>When you find a prompt that gives great results, save it in your notes app. Next time, just swap out the book title — instant content!</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">🌏</span>
+          <h4>Always specify Chinese audience</h4>
+          <div class="zh">每次都说明中国受众</div>
+          <p>Add "for Chinese moms on 小红书" to every prompt. Claude will adjust vocabulary, cultural references, and tone automatically.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">🖼️</span>
+          <h4>Describe your aesthetic</h4>
+          <div class="zh">描述你想要的风格</div>
+          <p>Words like "soft pink," "clean and minimal," "cozy like a reading nook," or "小红书 aesthetic" help Claude match your visual brand perfectly.</p>
+        </div>
+        <div class="tip-card">
+          <span class="tip-icon">👨‍💻</span>
+          <h4>Josh can help with tech bits</h4>
+          <div class="zh">技术问题可以问Josh</div>
+          <p>When Claude generates code (HTML files, etc.), ask Josh to help publish it online. He's your tech co-pilot — you focus on the creative side!</p>
+        </div>
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <div class="card" style="text-align:center; padding:2rem;">
+        <div style="font-size:2.5rem; margin-bottom:0.75rem;">📚✨</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--ink); margin-bottom:0.5rem;">You're already an expert at the most important thing</h3>
+        <p style="font-family:'Noto Serif SC',serif; font-size:0.95rem; color:var(--rose); margin-bottom:0.75rem;">你已经掌握了最重要的事</p>
+        <p style="font-size:0.9rem; color:var(--ink-soft); line-height:1.8; max-width:480px; margin:0 auto;">You know what Chinese moms want. You know which books change children's lives. You have the passion and the audience. Claude Code is just a tool — the magic comes from <strong style="color:var(--rose);">you, Yijun 一君</strong>. 🌸</p>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<script>
+  function startApp() {
+    document.getElementById('hero').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const map = { what: 0, uses: 1, start: 2, project: 3, tips: 4 };
+    tabs[map[id]].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showUse(id) {
+    document.querySelectorAll('.use-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.use-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('use-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleTask(n) {
+    const body = document.getElementById('body-' + n);
+    const arrow = document.getElementById('arrow-' + n);
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.task-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.task-arrow').forEach(a => a.classList.remove('open'));
+    if (!isOpen) {
+      body.classList.add('open');
+      arrow.classList.add('open');
+    }
+  }
+
+  let completed = 0;
+  function markDone(n) {
+    const btn = document.getElementById('done-' + n);
+    if (btn.classList.contains('completed')) return;
+    btn.classList.add('completed');
+    btn.textContent = '✓ Done! · 完成！';
+    completed++;
+    const pct = (completed / 4) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = completed + ' of 4 tasks complete · ' + completed + '/4 个任务完成';
+    if (completed === 4) {
+      document.getElementById('completion-msg').style.display = 'block';
+      document.getElementById('completion-msg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+</script>
+</body>
+</html>
